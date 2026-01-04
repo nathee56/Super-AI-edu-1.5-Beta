@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    <title>Super AI edu 1.5 Beta</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="aurora-container">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+        <div class="glass-overlay"></div>
+    </div>
+
+    <div class="app-layout">
+        
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-pill">
+                    <img src="EDU.png" alt="Logo" class="app-logo">
+                    Super AI edu 1.5 Beta
+                </div>
+                <button class="icon-btn close-btn" onclick="toggleSidebar()">
+                    <i class="ri-close-circle-fill"></i>
+                </button>
+            </div>
+
+            <button onclick="startNewChat()" class="new-chat-btn">
+                <i class="ri-add-line"></i> <span>เริ่มหัวข้อใหม่</span>
+            </button>
+
+            <div class="nav-scroll">
+                <div class="nav-label">ประวัติการใช้งาน</div>
+                <div id="history-list" class="history-list"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button onclick="clearAllHistory()" class="glass-action-btn">
+                    <i class="ri-delete-bin-line"></i> ล้างข้อมูล
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="mobile-nav">
+                <button class="nav-btn" onclick="toggleSidebar()">
+                    <i class="ri-menu-4-fill"></i>
+                </button>
+                <span class="app-title">Super AI edu 1.5 Beta</span>
+                <div class="user-avatar-mini"></div>
+            </header>
+
+            <div id="chat-box" class="chat-viewport">
+                <div class="empty-state">
+                    <img src="EDU.png" alt="Logo" class="holo-icon-img">
+                    <h1>Super AI edu 1.5 Beta</h1>
+                    <p>ผู้ช่วยวิชาการคณะครุศาสตร์ (Rajabhat University)</p>
+                </div>
+            </div>
+
+            <div class="dock-container">
+                <div class="segmented-control">
+                    <label>
+                        <input type="radio" name="searchMode" value="general" checked>
+                        <span class="segment">ทั่วไป</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="searchMode" value="research">
+                        <span class="segment">วิจัย/รายงาน</span>
+                    </label>
+                </div>
+
+                <div class="liquid-input-bar">
+                    <button id="file-trigger" class="tool-btn" title="แนบไฟล์/รูปภาพ">
+                        <i class="ri-attachment-2"></i>
+                    </button>
+                    <input type="file" id="file-upload" hidden multiple>
+
+                    <button id="mic-trigger" class="tool-btn" title="พูดด้วยเสียง">
+                        <i class="ri-mic-line"></i>
+                    </button>
+
+                    <div class="input-wrapper">
+                        <input type="text" id="user-input" placeholder="พิมพ์หรือพูดคำถาม..." autocomplete="off">
+                        <div id="file-preview" class="file-preview-pill" style="display:none;">
+                            <i class="ri-file-image-line"></i> <span id="filename-display"></span> 
+                            <button onclick="clearFile()"><i class="ri-close-line"></i></button>
+                        </div>
+                    </div>
+
+                    <button onclick="sendMessage()" class="send-orb">
+                        <i class="ri-arrow-up-line"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <div id="overlay" class="overlay" onclick="toggleSidebar()"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // iOS Keyboard fix
+        const inputField = document.getElementById('user-input');
+        inputField.addEventListener('focus', () => {
+            setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 300);
+        });
+        document.getElementById("user-input").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") sendMessage();
+        });
+    </script>
+</body>
+</html>
